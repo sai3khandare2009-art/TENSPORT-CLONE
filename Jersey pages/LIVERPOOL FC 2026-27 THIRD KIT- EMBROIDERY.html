@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIVERPOOL FC 2026/27 THIRD KIT- EMBROIDERY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", Arial, sans-serif; color: #000; background: #fff; }
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 50px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+.logo { font-size: 24px; font-weight: 800; font-style: italic; color: #1b8a2a; text-decoration: none; letter-spacing: 1px; }
+.nav-links { display: flex; gap: 40px; }
+.nav-links a { color: #000; text-decoration: none; font-weight: 500; font-size: 17px; }
+.nav-links a:hover { text-decoration: underline; }
+.nav-icons { display: flex; gap: 26px; align-items: center; font-size: 22px; }
+.icon { position: relative; cursor: pointer; }
+.badge {
+  position: absolute; top: -10px; right: -12px;
+  background: #ff7a00; color: #fff;
+  font-size: 12px; font-weight: 600;
+  width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- PRODUCT LAYOUT ---------- */
+.product-page {
+  display: grid;
+  grid-template-columns: 100px 1fr 1fr;
+  gap: 30px;
+  padding: 0 30px 40px 30px;
+}
+
+/* Thumbnails */
+.thumbs { display: flex; flex-direction: column; gap: 14px; }
+.thumb {
+  width: 88px; height: 116px;
+  object-fit: contain;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #fafafa;
+  cursor: pointer;
+}
+.thumb.active { border-color: #000; }
+
+/* Main image */
+.main-image { background: #fafafa; display: flex; align-items: flex-start; justify-content: center; }
+.main-image img { width: 100%; object-fit: contain; }
+
+/* Details */
+.details h1 { font-size: 36px; font-weight: 600; line-height: 1.25; margin: 0; text-transform: uppercase; }
+.price { font-size: 24px; font-weight: 600; margin: 34px 0 30px; }
+
+.size-label { font-size: 17px; margin: 0; text-transform: uppercase; }
+.size-label span { text-transform: none; }
+.sizes { display: flex; gap: 14px; margin: 14px 0 34px; }
+.size {
+  min-width: 50px; padding: 10px 18px;
+  font-size: 18px; font-family: inherit;
+  background: #fff;
+  border: 1px solid #ddd; border-radius: 2px;
+  cursor: pointer;
+}
+.size:hover { border-color: #888; }
+.size.active { border: 1.5px solid #000; }
+.size.disabled { background: #eee; color: #aaa; cursor: not-allowed; }
+.size.disabled:hover { border-color: #ddd; }
+
+.note { font-weight: 500; font-size: 17px; margin: 0 0 8px; }
+.links { display: flex; gap: 28px; }
+.links a { color: #000; text-decoration: none; font-size: 17px; }
+hr { border: none; border-top: 1px solid #ddd; margin: 26px 0; }
+
+/* Stock */
+.stock-text { font-size: 17px; margin: 0; }
+.red { color: #d9482b; font-weight: 700; }
+.stock-bar { height: 6px; background: #eee; border-radius: 4px; margin: 14px 0 30px; }
+.stock-fill { width: 100%; height: 100%; background: #d9482b; border-radius: 4px; }
+
+/* Quantity + buttons */
+.buy-row { display: flex; gap: 24px; align-items: center; }
+.qty {
+  display: flex; align-items: center; gap: 24px;
+  border: 1px solid #ddd; border-radius: 40px;
+  padding: 16px 26px;
+}
+.qty button { background: none; border: none; font-size: 22px; cursor: pointer; padding: 0; }
+#qty { min-width: 14px; text-align: center; }
+
+.add-cart, .buy-now {
+  padding: 20px; border: none; border-radius: 40px;
+  font-size: 16px; font-weight: 600; font-family: inherit; cursor: pointer;
+}
+.add-cart { flex: 1; background: #000; color: #fff; }
+.buy-now { width: 100%; margin-top: 30px; background: #e5e5e5; color: #000; }
+.add-cart:hover { background: #222; }
+.buy-now:hover { background: #d5d5d5; }
+
+.delivery { margin-top: 30px; font-size: 17px; line-height: 1.6; }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .navbar { padding: 12px 16px; }
+  .nav-links { display: none; }
+  .product-page { grid-template-columns: 1fr; padding: 0 16px 30px; }
+  .thumbs { flex-direction: row; order: 2; }
+  .details h1 { font-size: 26px; }
+}
+  </style>
+
+  <!-- NAVBAR -->
+  
+  <!-- PRODUCT -->
+  <div class="product-page">
+
+    <!-- Thumbnails -->
+    <div class="thumbs">
+      <img src="https://www.tensports.store/cdn/shop/files/E488EB2D-A874-4E9E-A168-E7DFFE104E5E.png?v=1791783921&width=493" class="thumb active" alt="Front">
+      <img src="https://www.tensports.store/cdn/shop/files/07CBF9B7-6E30-4ABE-8E5F-B72CE77A25A2.png?v=1791783921&width=493" class="thumb" alt="Back">
+    </div>
+
+    <!-- Main image -->
+    <div class="main-image">
+      <img src="https://www.tensports.store/cdn/shop/files/E488EB2D-A874-4E9E-A168-E7DFFE104E5E.png?v=1791783921&width=493" id="mainImg" alt="LIVERPOOL FC 2026/27 THIRD KIT- EMBROIDERY">
+    </div>
+
+    <!-- Details -->
+    <div class="details">
+      <h1>LIVERPOOL FC 2026/27 THIRD KIT- EMBROIDERY</h1>
+      <p class="price"> Rs. 499.00</p>
+
+      <p class="size-label"><b>Size:</b> <span id="selectedSize">M</span></p>
+      <div class="sizes">
+        <button type="button" class="size active">S</button>
+        <button type="button" class="size active">M</button>
+        <button type="button" class="size">L</button>
+        <button type="button" class="size">XL</button>
+        <button type="button" class="size disabled" disabled>XXL</button>
+      </div>
+
+      <p class="note">Do not rely on your usual size—please refer to the Size Guide for the best fit</p>
+      <div class="links">
+        <a href="#">&#128202; Size Guide</a>
+        <a href="#">&#128279; Share</a>
+      </div>
+
+      <hr>
+
+      <p class="stock-text">Hurry Up! Only <span class="red">1</span> left in stock!</p>
+      <div class="stock-bar"><div class="stock-fill"></div></div>
+
+      <div class="buy-row">
+        <div class="qty">
+          <button type="button" id="minus">&minus;</button>
+          <span id="qty">1</span>
+          <button type="button" id="plus">+</button>
+        </div>
+        <button type="button" class="add-cart" id="addCart">ADD TO CART</button>
+      </div>
+
+      <button type="button" class="buy-now">BUY IT NOW</button>
+
+      <p class="delivery">
+        &#9200; Estimate delivery times: <b>5-9 days</b><br>
+        (delivery times may vary due to unforeseen circumstances beyond our control)
+      </p>
+    </div>
+
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ---------- ELEMENTS ---------- */
+  const mainImg      = document.getElementById("mainImg");
+  const selectedSize = document.getElementById("selectedSize");
+  const qtyEl        = document.getElementById("qty");
+  const cartCount    = document.getElementById("cartCount");
+  const plusBtn      = document.getElementById("plus");
+  const minusBtn     = document.getElementById("minus");
+  const addCartBtn   = document.getElementById("addCart");
+  const buyNowBtn    = document.querySelector(".buy-now");
+  const thumbsBox    = document.querySelector(".thumbs");
+  const sizesBox     = document.querySelector(".sizes");
+  const shareLink    = document.querySelector(".links a:last-child");
+
+  const MAX_STOCK = 1;   // only 1 left for this jersey
+  let qty = 1;
+  let cartTotal = 0;
+
+  /* ---------- 1. THUMBNAILS -> MAIN IMAGE ---------- */
+  thumbsBox.addEventListener("click", function (e) {
+    const thumb = e.target.closest(".thumb");
+    if (!thumb) return;
+
+    thumbsBox.querySelectorAll(".thumb").forEach(t => t.classList.remove("active"));
+    thumb.classList.add("active");
+
+    // thumbnails use width=493, main image uses the bigger width=823
+    mainImg.src = thumb.src.replace("width=493", "width=823");
+  });
+
+  /* ---------- 2. SIZE SELECTION ---------- */
+  sizesBox.addEventListener("click", function (e) {
+    const btn = e.target.closest(".size");
+    if (!btn || btn.disabled) return;
+
+    sizesBox.querySelectorAll(".size").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedSize.textContent = btn.textContent.trim();
+  });
+
+  /* ---------- 3. QUANTITY ---------- */
+  plusBtn.addEventListener("click", function () {
+    if (qty < MAX_STOCK) {
+      qty++;
+      qtyEl.textContent = qty;
+    } else {
+      alert("Only " + MAX_STOCK + " left in stock!");
+    }
+  });
+
+  minusBtn.addEventListener("click", function () {
+    if (qty > 1) {
+      qty--;
+      qtyEl.textContent = qty;
+    }
+  });
+
+  /* ---------- 4. ADD TO CART ---------- */
+  addCartBtn.addEventListener("click", function () {
+    cartTotal += qty;
+    if (cartCount) cartCount.textContent = cartTotal;
+
+    const oldText = addCartBtn.textContent;
+    addCartBtn.textContent = "ADDED ✓";
+    setTimeout(function () { addCartBtn.textContent = oldText; }, 1000);
+  });
+
+  /* ---------- 5. BUY IT NOW ---------- */
+  buyNowBtn.addEventListener("click", function () {
+    alert("Proceeding to checkout\nSize: " + selectedSize.textContent + "\nQuantity: " + qty);
+  });
+
+  /* ---------- 6. SHARE ---------- */
+  shareLink.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: window.location.href });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href).then(function () {
+        alert("Link copied!");
+      });
+    } else {
+      alert("Copy this link: " + window.location.href);
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>

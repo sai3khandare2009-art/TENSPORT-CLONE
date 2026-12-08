@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ten Sports</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Tensport_store.css">
+  <link rel="icon" type="image/png" href="https://www.tensports.store/cdn/shop/files/LOGO.png?v=1769432164&width=330">
+</head>
+<body>
+
+  <!-- Free shipping bar -->
+  <div class="topbar" id="topbar">
+    <p>Free shipping above ₹249</p>
+    <button class="topbar-close" aria-label="Close announcement"
+            onclick="document.getElementById('topbar').style.display='none'">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M4 4l16 16M20 4L4 20"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- notice bar -->
+
+  <div class="size-overlay" id="sizeModal" aria-hidden="true">
+  <div class="size-modal" role="dialog" aria-modal="true" aria-labelledby="sizeTitle">
+    <button class="size-close" id="sizeClose" aria-label="Close">&times;</button>
+
+    <h2 class="size-title" id="sizeTitle">📏 Size Notice:</h2>
+
+    <p>We recommend choosing 1 size larger for a better fit.</p>
+    <p>Please <strong>check our size chart before ordering</strong>.</p>
+    <p>⚠️ <strong>Our sizing is NOT the same as regular T-shirt sizing.</strong></p>
+
+    <button class="size-ok" id="sizeOk">OK</button>
+  </div>
+</div>
+
+<!-- ------------GOOGLE LOGIN PAGE---------------- -->
+<!-- in <head> -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<div class="lg-overlay" id="loginModal" aria-hidden="true">
+  <div class="lg-modal" role="dialog" aria-modal="true">
+    <button class="lg-close" id="loginClose" aria-label="Close">&times;</button>
+
+    <!-- LEFT -->
+    <div class="lg-left">
+      <div class="lg-brand">
+        <img src="https://www.tensports.store/cdn/shop/files/LOGO.png?v=1769432164&width=330" alt="Ten Sports" class="lg-logo">
+
+        <div class="lg-powered">
+          <small>Powered by</small>
+          <span class="lg-kwik">Kwik<svg viewBox="0 0 24 24" class="lg-bolt"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#ffc107"/></svg>Pass</span>
+        </div>
+      </div>
+
+      <h3 class="lg-heading">Login now to avail best offers!</h3>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="lg-right">
+      <form id="loginForm" novalidate>
+        <div class="lg-phone">
+          <div class="lg-code">
+            <svg class="lg-flag" viewBox="0 0 24 16">
+              <rect width="24" height="5.33" fill="#ff9933"/>
+              <rect y="5.33" width="24" height="5.34" fill="#fff"/>
+              <rect y="10.67" width="24" height="5.33" fill="#138808"/>
+              <circle cx="12" cy="8" r="1.8" fill="none" stroke="#000080" stroke-width=".5"/>
+            </svg>
+            <span>+91</span>
+          </div>
+          <input type="tel" id="mobile" placeholder="Enter Mobile Number" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+        </div>
+
+        <label class="lg-check">
+          <input type="checkbox" id="notify" checked>
+          <span>Notify me with offers &amp; updates</span>
+        </label>
+
+        <p class="lg-error" id="loginError"></p>
+
+        <button type="submit" class="lg-submit">Submit</button>
+      </form>
+
+      <p class="lg-terms">
+        I accept that I have read &amp; understood your<br>
+        <a href="#">Privacy Policy</a> and <a href="#">T&amp;Cs</a>.
+      </p>
+    </div>
+  </div>
+</div>
+
+  <!-- Scrolling offer bar -->
+  <div class="offer-bar">
+    <div class="offer-track">
+      <div class="offer-group">
+        <span>BUY 2 JERSEYS GET 1 SHORTS FREE</span><i></i>
+        <span>BUY 3 JERSEYS GET 1 JERSEY FREE</span><i></i>
+        <span>BUY 2 JERSEYS GET 1 SHORTS FREE</span><i></i>
+        <span>BUY 3 JERSEYS GET 1 JERSEY FREE</span><i></i>
+      </div>
+      <div class="offer-group" aria-hidden="true">
+        <span>BUY 2 JERSEYS GET 1 SHORTS FREE</span><i></i>
+        <span>BUY 3 JERSEYS GET 1 JERSEY FREE</span><i></i>
+        <span>BUY 2 JERSEYS GET 1 SHORTS FREE</span><i></i>
+        <span>BUY 3 JERSEYS GET 1 JERSEY FREE</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero (navbar sits on top of the photo) -->
+  <section class="hero">
+
+    <header class="navbar">
+      <a href="#" class="logo">
+        <img src="https://www.tensports.store/cdn/shop/files/LOGO.png?v=1769432164&width=330"
+             alt="Ten Sports">
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="#" class="has-dropdown">Jerseys
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l4 4 4-4"/></svg>
+        </a>
+        <a href="#">Football Socks</a>
+        <a href="#">Track Order</a>
+        <a href="#">Exchange</a>
+        <a href="#">Order support</a>
+        <a href="#">My Orders</a>
+      </nav>
+
+      <div class="icons">
+        <!-- search -->
+        <a href="#" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="M17 17l5 5"/>
+          </svg>
+        </a>
+        <!-- account -->
+        <a href="#" aria-label="Account">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="7" r="3.5"/><path d="M3 21c0-4 3-7 7-7 1.2 0 2.200.2 3 .6"/>
+            <path d="M18 13l-2.500 4h3.500l-2.500 4" stroke="#ff9f1c"/>
+          </svg>
+        </a>
+        <!-- wishlist -->
+        <a href="#" class="badge-icon" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M12 21C5 15.500 2 12 2 8.500 2 5.500 4.200 3.500 6.800 3.500c1.900 0 3.700 1 5.200 3 1.500-2 3.300-3 5.200-3C19.800 3.500 22 5.500 22 8.500c0 3.500-3 7-10 12.500z"/>
+          </svg>
+          <b>0</b>
+        </a>
+        <!-- cart -->
+        <a href="#" class="badge-icon" aria-label="Cart">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M4 8h16l1 13H3L4 8z"/><path d="M8 11V6a4 4 0 018 0v5"/>
+          </svg>
+          <b>0</b>
+        </a>
+      </div>
+    </header>
+
+    <img class="hero-img" src="jersey.webp" alt="Football jerseys">
+
+    
+      
+
+    <div class="hero-text">
+      <p>NEW ARRIVAL</p>
+      <h1>FOOTBALL JERSEY</h1>
+      <a href="#" class="shop-btn">SHOP NOW</a>
+    </div>
+  </section>
+
+  <!-- Text after the photo -->
+  <section class="after-hero">
+    <h1>New Arrival</h1>
+    <br>
+    <h3>Discover our Latest Jerseys</h3>
+    <br>
+   <a href = "view_all.html"> View all </a> 
+  </section>
+
+  
+<!-- product 1 -->
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="img-box">
+        <a href="Jersey pages/FCB X SPIDERMAN MESSI - PRINTED.html">
+          <img src="https://www.tensports.store/cdn/shop/files/WhatsAppImage2026-11-09at11.58.25AM_1.jpg?v=1794206536&width=533" alt="FCB x Spiderman Messi">
+        </a>
+      </div>
+      <h3>FCB X SPIDERMAN MESSI - PRINTED</h3>
+      <p class="price">Rs. 449.00</p>
+    </div>
+
+<!-- product 2 -->
+    <div class="product-card">
+      <div class="img-box">
+        <a href="Jersey pages/REAL MADRID X SPIDER MAN WHITE SPECIAL EDITION-EMBROIDERY.html">
+        <img src="https://www.tensports.store/cdn/shop/files/WhatsAppImage2026-11-09at11.58.24AM.jpg?v=1794206095&width=533" alt="Real Madrid x Spider Man">
+        </a>
+      </div>
+      <h3>REAL MADRID X SPIDER MAN WHITE SPECIAL EDITION-EMBROIDERY</h3>
+      <p class="price">Rs. 549.00</p>
+    </div>
+
+    <!-- product 3 -->
+    <div class="product-card">
+      <div class="img-box">
+        <a href="Jersey pages/ENGLAND AWAY BLACK - PLAYER VERSION.html">
+          <img src="https://www.tensports.store/cdn/shop/files/IMG_2295.jpg?v=1794036095&width=533" alt="England Away Black">
+        </a>
+      </div>
+      <h3>ENGLAND AWAY BLACK - PLAYER VERSION</h3>
+      <p class="price">Rs. 499.00</p>
+    </div>
+
+    <!-- product 4 -->
+    <div class="product-card">
+      <div class="img-box">
+        <a href="Jersey pages/PORTUGAL HOME 2026 JERSEY CR7 - EMBROIDERY.html">
+          <img src="https://www.tensports.store/cdn/shop/files/21FF9B69-DB44-4D6B-940B-6E903900BB0B.png?v=1793107388&width=533" alt="Portugal Home 2026">
+        </a>
+      </div>
+      <h3>PORTUGAL HOME 2026 JERSEY CR7 - EMBROIDERY</h3>
+      <p class="price">Rs. 549.00</p>
+    </div>
+
+    <!-- product 5 -->
+     <div class="product-card">
+      <div class="img-box">
+        <a href="Jersey pages/ARGENTINA 2026 MESSI FAREWELL KIT-%20EMBROIDERY.html">
+          <img src="https://www.tensports.store/cdn/shop/files/0DA49C95-253C-4B45-93C1-FE9B32DF9D08.png?v=1791784288&width=533" alt="ARGENTINA 2026 MESSI FAREWELL KIT- EMBROIDERY">
+        </a>
+      </div>
+      <h3>ARGENTINA 2026 MESSI FAREWELL KIT- EMBROIDERY</h3>
+      <p class="price">Rs. 449.00</p>
+    </div>
+
+    <!-- product 6 -->
+    <div class="product-card">
+      <div class="img-box">
+        <a href="Jersey pages/AL NASSAR 2026-27 HOME JERSEY- EMBROIDERY.html">
+          <img src="https://www.tensports.store/cdn/shop/files/F89023A1-2495-4C75-8584-60A90097486F.png?v=1791783972&width=533" alt="AL NASSAR 2026/27 HOME JERSEY- EMBROIDERY">
+        </a>
+      </div>
+      <h3>AL NASSAR 2026/27 HOME JERSEY- EMBROIDERY</h3>
+      <p class="price">Rs. 549.00</p>
+    </div>
+
+    <!-- product 7 -->
+    <div class="product-card">
+      <div class="img-box">
+        <a href="Jersey pages/MANCHESTER CITY 2026-27 AWAY KIT-%20EMBROIDERY.html">
+          <img src="https://www.tensports.store/cdn/shop/files/516CF310-D890-4F02-99C7-666286F041BC.png?v=1791783947&width=533" alt="MANCHESTER CITY 2026/27 AWAY KIT- EMBROIDERY">
+        </a>
+      </div>
+      <h3>MANCHESTER CITY 2026/27 AWAY KIT- EMBROIDERY</h3>
+      <p class="price">Rs. 499.00</p>
+    </div>
+
+    <!-- product 8 -->
+    <div class="product-card">
+      <div class="img-box">
+        <a href="Jersey pages/LIVERPOOL FC 2026-27 THIRD KIT- EMBROIDERY.html">
+          <img src="https://www.tensports.store/cdn/shop/files/E488EB2D-A874-4E9E-A168-E7DFFE104E5E.png?v=1791783921&width=533" alt="LIVERPOOL FC 2026/27 THIRD KIT- EMBROIDERY">
+        </a>
+      </div>
+      <h3>LIVERPOOL FC 2026/27 THIRD KIT- EMBROIDERY</h3>
+      <p class="price">Rs. 549.00</p>
+    </div>
+
+    <!-- product 9 -->
+     <div class="product-card">
+      <div class="img-box">
+        <a href="Jersey pages/FC BAYERN 2026-27 THIRD KIT-%20EMBROIDERY.html">
+          <img src="https://www.tensports.store/cdn/shop/files/7D0E71DC-4698-4B19-9779-D7D515A5725C.png?v=1791783883&width=533" alt="FC BAYERN 2026/27 THIRD KIT- EMBROIDERY">
+        </a>
+      </div>
+      <h3>FC BAYERN 2026/27 THIRD KIT- EMBROIDERY</h3>
+      <p class="price">Rs. 449.00</p>
+    </div>
+
+    <!-- product 10 -->
+    <div class="product-card">
+      <div class="img-box">
+        <a href="REAL MADRID X SPIDER MAN WHITE SPECIAL EDITION-EMBROIDERY.html">
+        <img src="https://www.tensports.store/cdn/shop/files/BB7560D7-9AF2-4C8D-AC65-D0C4C10DBF0C.png?v=1791137361&width=533" alt="Real Madrid x Spider Man">
+        </a>
+      </div>
+      <h3>REAL MADRID BLACK 2017/18 AWAY (FULL SLEEVE) CR7-EMBROIDERY</h3>
+      <p class="price">Rs. 549.00</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Scroll to top button -->
+<a href="#" class="scroll-top">&#8963;</a>
+<br>
+
+<!-- for the club and country section -->
+
+  <section class="club-section">
+    <h2 class="club-title">Shop by club/country</h2>
+
+    <div class="carousel">
+      <div class="carousel-track" id="track">
+
+        <a href="Shop by club section/AC-MILAN/Ac-milan.html" class="club-item">
+          <div class="club-img"><img src="https://www.tensports.store/cdn/shop/collections/images_3.png?v=1774185251" alt="Ac Milan"></div>
+          <p class="club-name">Ac Milan</p>
+          <p class="club-count">14 Products</p>
+        </a>
+
+        <a href="#" class="club-item">
+          <div class="club-img"><img src="https://www.tensports.store/cdn/shop/collections/download.png?v=1747908686" alt="Real Madrid"></div>
+          <p class="club-name">Real Madrid</p>
+          <p class="club-count">32 Products</p>
+        </a>
+
+        <a href="#" class="club-item">
+          <div class="club-img"><img src="https://www.tensports.store/cdn/shop/collections/download.jpg?v=1747908958" alt="Fc Barcelona"></div>
+          <p class="club-name">Fc barcelona</p>
+          <p class="club-count">15 Products</p>
+        </a>
+
+        <a href="#" class="club-item">
+          <div class="club-img"><img src="https://www.tensports.store/cdn/shop/collections/images_4.png?v=1774185203" alt="Portugal"></div>
+          <p class="club-name">Portugal</p>
+          <p class="club-count">8 Products</p>
+        </a>
+
+        <a href="#" class="club-item">
+          <div class="club-img"><img src="https://www.tensports.store/cdn/shop/collections/images_5.png?v=1774185291" alt="Argentina"></div>
+          <p class="club-name">Argentina</p>
+          <p class="club-count">9 Products</p>
+        </a>
+
+        <a href="#" class="club-item">
+          <div class="club-img"><img src="https://www.tensports.store/cdn/shop/collections/download_4.png?v=1774184696" alt="Man Utd"></div>
+          <p class="club-name">Man Utd</p>
+          <p class="club-count">15 Products</p>
+        </a>
+
+        <a href="#" class="club-item">
+          <div class="club-img"><img src="https://www.tensports.store/cdn/shop/collections/arsenal-fc-logo-football-club-icon-digital-download-free-vector.jpg?v=1774185164" alt="Arsenal"></div>
+          <p class="club-name">Arsenal</p>
+          <p class="club-count">4 Products</p>
+        </a>
+
+        <a href="#" class="club-item">
+          <div class="club-img"><img src="https://www.tensports.store/cdn/shop/collections/images_1.png?v=1774184805" alt="Man City"></div>
+          <p class="club-name">Man City</p>
+          <p class="club-count">4 Products</p>
+        </a>
+
+        <a href="#" class="club-item">
+          <div class="club-img"><img src="https://www.tensports.store/cdn/shop/collections/images_2.png?v=1774184986" alt="Liverpool"></div>
+          <p class="club-name">Liverpool</p>
+          <p class="club-count">5 Products</p>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- dots are created by JS -->
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <br>
+
+  <section class="featured">
+    <h2 class="featured-title">Featured jerseys</h2>
+    <a href="#" class="view-all">View All <span class="arrow">&rsaquo;</span></a>
+
+    <div class="product-row" id="productRow">
+
+      <!-- Product 1 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <span class="badge">-25%</span>
+          <img src="https://www.tensports.store/cdn/shop/files/F309D68F-A527-40F8-91A7-6EEDFB722CEF.png?v=1787035394&width=533" alt="Real Madrid 26/27 Away Jersey">
+        </div>
+        <h3 class="product-name">REAL MADRID 26/27 AWAY JERSEY- EMBROIDERY</h3>
+        <div class="stars" style="--rating: 5"></div>
+        <p class="price">
+          <span class="sale">Rs. 449.00</span>
+          <span class="old">Rs. 599.00</span>
+        </p>
+      </a>
+
+      <!-- Product 2 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <span class="badge">-36%</span>
+          <img src="https://www.tensports.store/cdn/shop/files/asdtitled_design.png?v=1787382644" alt="FC Barcelona 26/27 Away">
+        </div>
+        <h3 class="product-name">FC BARCELONA 26/27 AWAY - EMBROIDERY</h3>
+        <div class="stars" style="--rating: 4.5"></div>
+        <p class="price">
+          <span class="sale">Rs. 449.00</span>
+          <span class="old">Rs. 699.00</span>
+        </p>
+      </a>
+
+      <!-- Product 3 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <span class="badge">-29%</span>
+          <img src="https://www.tensports.store/cdn/shop/files/Uihintitleddesign.png?v=1788341974&width=533" alt="Real Madrid 26/27 Away Full Sleeve">
+        </div>
+        <h3 class="product-name">REAL MADRID 26/27 AWAY-FULL SLEEVE- EMBROIDERY</h3>
+        <p class="price">
+          <span class="sale">Rs. 499.00</span>
+          <span class="old">Rs. 699.00</span>
+        </p>
+      </a>
+
+      <!-- Product 4 (no discount) -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/A073FE7B-E3CB-4A55-BDD8-D5659D6CF5DA.png?v=1786168548&width=533" alt="FCB 2026/27 Away Printed">
+        </div>
+        <h3 class="product-name">FCB 2026/27 AWAY- PRINTED</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 5 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/3CDB2FC7-FF60-448C-967F-9221EA15F74D.png?v=1786687757&width=533" alt="Real Madrid Adidas Jersey">
+        </div>
+        <h3 class="product-name">REAL MADRID ADIDAS JERSEY</h3>
+        <p class="price">
+          <span class="regular">Rs. 399.00</span>
+        </p>
+      </a>
+
+      <!-- Product 6 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <span class="badge">-26%</span>
+          <img src="https://www.tensports.store/cdn/shop/files/C7E923FA-6CEF-4DA2-94B0-A0AA481ACA78.png?v=1789227988&width=533" alt="ARG SPECIAL KIT MESSI-EMBROIDERY">
+        </div>
+        <h3 class="product-name">ARG SPECIAL KIT MESSI-EMBROIDERY</h3>
+        <p class="price">
+           <span class="sale">Rs. 499.00</span>
+          <span class="old">Rs. 699.00</span>
+        </p>
+      </a>
+
+      <!-- Product 7 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/E813E499-B58A-4988-9179-24ED92235467.png?v=1788587064&width=533" alt="fcb 26/27 away signature">
+        </div>
+        <h3 class="product-name">FCB 26/27 AWAY SIGNATURE - 3D-HEAT PRESSED LOGO</h3>
+        <p class="price">
+          <span class="regular">Rs. 499.00</span>
+        </p>
+      </a>
+
+      <!-- Product 8 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/4F662B2C-899A-4A77-9A7E-1EE17FC1FE0D.png?v=1787900479&width=533" alt="juventus home 26/27 polo">
+        </div>
+        <h3 class="product-name">JUVENTUS HOME 26/27 POLO- EMBROIDERY</h3>
+        <p class="price">
+          <span class="regular">Rs. 499.00</span>
+        </p>
+      </a>
+
+      <!-- Product 9 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/62ECDAAD-D506-498E-BFA7-BDA7DFDCC92B.png?v=1785488424&width=533" alt="home round neck full sleeve">
+        </div>
+        <h3 class="product-name">REAL MADRID 2017/18 HOME ROUND NECK FULL SLEEVE CR7-EMBROIDERY</h3>
+        <p class="price">
+          <span class="regular">Rs. 599.00</span>
+        </p>
+      </a>
+
+      <!-- Product 10 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/WhatsAppImage2026-09-01at11.21.12AM_2.jpg?v=1788242208&width=533" alt="dortmund 2026/27 ">
+        </div>
+        <h3 class="product-name">DORTMUND 2026/27 HOME- EMBROIDERY</h3>
+        <p class="price">
+          <span class="regular">Rs. 499.00</span>
+        </p>
+      </a>
+
+    </div>
+  </section>
+
+  <br>
+  <!-- shop by collection -->
+  
+  <section class="collection">
+  <h1 class="collection-title">Shop by collection</h1>
+
+  <div class="collection-grid">
+    <a href="#" class="collection-card">
+      <img src="https://www.tensports.store/cdn/shop/files/F309D68F-A527-40F8-91A7-6EEDFB722CEF.png?v=1787035394&width=535" alt="26/27 Season Jersey">
+      <div class="collection-label">
+        <span class="label-text">26/27 Season Jersey</span>
+        <sup>32</sup>
+      </div>
+    </a>
+
+    <a href="#" class="collection-card">
+      <img src="https://www.tensports.store/cdn/shop/files/IMG-9257.png?v=1771586422&width=535" alt="Full sleeve">
+      <div class="collection-label">
+        <span class="label-text">Full sleeve</span>
+        <sup>8</sup>
+      </div>
+    </a>
+
+    <a href="#" class="collection-card">
+      <img src="https://www.tensports.store/cdn/shop/files/ChatGPT_Image_Feb_2_2026_07_25_23_PM.png?v=1772802071&width=535" alt="Imported Jerseys">
+      <div class="collection-label">
+        <span class="label-text">Imported Jerseys</span>
+        <sup>6</sup>
+      </div>
+    </a>
+
+    <a href="#" class="collection-card">
+      <img src="https://www.tensports.store/cdn/shop/files/4E49516D-4D8D-4C05-9594-04E9096AC486.jpg?v=1778321293&width=535" alt="Five sleeve Collection">
+      <div class="collection-label">
+        <span class="label-text">Five sleeve Collection</span>
+        <sup>17</sup>
+      </div>
+    </a>
+  </div>
+</section>
+
+<br>
+
+<!-- CR7 collection -->
+
+<section class="collection">
+    <h2 class="cr7-title">cr7 collection</h2>
+    <a href="#" class="view-all">View All <span class="arrow">&rsaquo;</span></a>
+
+    <div class="cr7-row" id="cr7Row">
+
+      <!-- Product 1 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <span class="badge">-25%</span>
+          <img src="https://www.tensports.store/cdn/shop/files/IMG-9257.png?v=1771586422&width=533" alt="Real Madrid 26/27 Away Jersey">
+        </div>
+        <h3 class="product-name">MAN UTD 2007-08 HOME FULL SLEVEE CR7 EMBRODIERY</h3>
+        <div class="stars" style="--rating: 5"></div>
+        <p class="price">
+          <span class="sale">Rs. 449.00</span>
+          <span class="old">Rs. 599.00</span>
+        </p>
+      </a>
+
+      <!-- Product 2 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <span class="badge">-36%</span>
+          <img src="https://www.tensports.store/cdn/shop/files/6EEB47BA-6E0C-4E00-A3B3-055FFF215ABA.png?v=1775989664&width=533" alt="FC Barcelona 26/27 Away">
+        </div>
+        <h3 class="product-name">REAL MADRID 2017/18 HOME(V-neck) FULL SLEEVE CR7-EMBROIDERY</h3>
+        <div class="stars" style="--rating: 4.5"></div>
+        <p class="price">
+          <span class="sale">Rs. 449.00</span>
+          <span class="old">Rs. 699.00</span>
+        </p>
+      </a>
+
+      <!-- Product 3 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <span class="badge">-29%</span>
+          <img src="https://www.tensports.store/cdn/shop/files/HEAT_PRESSED_LOGO.png?v=1793986579&width=533" alt="Real Madrid 26/27 Away Full Sleeve">
+        </div>
+        <h3 class="product-name">Man Utd 2007/08 Away Jersey Black Full Slevee CR7-Embroidery</h3>
+        <p class="price">
+          <span class="sale">Rs. 499.00</span>
+          <span class="old">Rs. 699.00</span>
+        </p>
+      </a>
+
+      <!-- Product 4 (no discount) -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/IMG-7571.png?v=1769334067&width=533" alt="FCB 2026/27 Away Printed">
+        </div>
+        <h3 class="product-name">MAN UTD 2003 WHITE FULL SLEVEE EMBROIDERY CR7</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 5 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/5C8985CC-B1C8-43CC-8D9E-A6FC94566D28.png?v=1787035427&width=533" alt="Real Madrid Adidas Jersey">
+        </div>
+        <h3 class="product-name">PORTUGAL 2026 AWAY PANTHER HALF SLEVEE POLO CR7-EMBROIDERY</h3>
+        <p class="price">
+          <span class="regular">Rs. 399.00</span>
+        </p>
+      </a>
+
+      <!-- Product 6 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <span class="badge">-26%</span>
+          <img src="https://www.tensports.store/cdn/shop/files/IMG_3653.jpg?v=1746430175&width=533" alt="ARG SPECIAL KIT MESSI-EMBROIDERY">
+        </div>
+        <h3 class="product-name">REAL MADRID 2017/18 THIRD KIT BLUE CR7 -FULL SLEVEE EMBROIDERY</h3>
+        <p class="price">
+           <span class="sale">Rs. 499.00</span>
+          <span class="old">Rs. 699.00</span>
+        </p>
+      </a>
+
+      <!-- Product 7 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/IMG_1990.jpg?v=1743529815&width=533" alt="fcb 26/27 away signature">
+        </div>
+        <h3 class="product-name">REAL MADRID 2014/15 DRAGON EDITION THIRD KIT CR7-EMBROIDERY</h3>
+        <p class="price">
+          <span class="regular">Rs. 499.00</span>
+        </p>
+      </a>
+
+      <!-- Product 8 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/223A17B8-C3C7-4C0B-ABFB-058F45833CD8.jpg?v=1764920961&width=533" alt="juventus home 26/27 polo">
+        </div>
+        <h3 class="product-name">JUVENTUS HOME 26/27 POLO- EMBROIDERY</h3>
+        <p class="price">
+          <span class="regular">Rs. 499.00</span>
+        </p>
+      </a>
+
+      <!-- Product 9 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/7D4ADBB1-9D99-4EB3-A352-4811C4E1531B.png?v=1790143773&width=533" alt="home round neck full sleeve">
+        </div>
+        <h3 class="product-name">REAL MADRID 2016/17 HOME CR7 COLLARED HALF SLEVEE -EMBROIDERY JERESY</h3>
+        <p class="price">
+          <span class="regular">Rs. 599.00</span>
+        </p>
+      </a>
+
+      <!-- Product 10 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/IMG_4887.jpg?v=1749012007&width=533" alt="dortmund 2026/27 ">
+        </div>
+        <h3 class="product-name">DORTMUND 2026/27 HOME- EMBROIDERY</h3>
+        <p class="price">
+          <span class="regular">Rs. 499.00</span>
+        </p>
+      </a>
+      <!-- Product 11 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/5B36D4D8-D748-4AEB-AF44-0DC71F4A5180.png?v=1786420523&width=533" alt="fcb 26/27 away signature">
+        </div>
+        <h3 class="product-name">REAL MADRID 2017/18 HOME ROUND NECK FULL SLEEVE CR7-EMBROIDERY</h3>
+        <p class="price">
+          <span class="regular">Rs. 499.00</span>
+        </p>
+      </a>
+
+      <!-- Product 12 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/B7BD6D48-3898-4787-94CB-33C063E09D4F.png?v=1772977019&width=533" alt="juventus home 26/27 polo">
+        </div>
+        <h3 class="product-name">MAN UTD 2007/08 AWAY BLK HALF SLEVEE EMBROIDERY-CR7</h3>
+        <p class="price">
+          <span class="regular">Rs. 499.00</span>
+        </p>
+      </a>
+
+      <!-- Product 13 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/07C8A788-5FAE-4493-886A-935B368B0936.png?v=1786170419&width=533" alt="home round neck full sleeve">
+        </div>
+        <h3 class="product-name">MAN UTD 2008 THIRD KIT BLUE CR7-EMBROIDERY LOGO</h3>
+        <p class="price">
+          <span class="regular">Rs. 599.00</span>
+        </p>
+      </a>
+
+      <!-- Product 14 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/WhatsAppImage2026-03-23at11.18.18AM_2.jpg?v=1774436707&width=533" alt="dortmund 2026/27 ">
+        </div>
+        <h3 class="product-name">DORTMUND 2026/27 HOME- EMBROIDERY</h3>
+        <p class="price">
+          <span class="regular">Rs. 499.00</span>
+        </p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- --------------------₹349 STORE ------------------------------>
+
+
+
+<section class="store">
+    <h2 class="store-title"> ₹349 Collection</h2>
+    <a href="#" class="view-all">View All <span class="arrow">&rsaquo;</span></a>
+
+    <div class="store-row" id="Row">
+
+      <!-- Product 1 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+        
+          <img src="https://www.tensports.store/cdn/shop/files/A073FE7B-E3CB-4A55-BDD8-D5659D6CF5DA.png?v=1786168548&width=533" alt="Real Madrid 26/27 Away Jersey">
+        </div>
+        <h3 class="product-name">FCB 2026/27 AWAY- PRINTED</h3>
+        <div class="stars" style="--rating: 5"></div>
+        <p class="price">
+          <span class="sale">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 2 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          
+          <img src="https://www.tensports.store/cdn/shop/files/3CDB2FC7-FF60-448C-967F-9221EA15F74D.png?v=1786687757&width=533" alt="FC Barcelona 26/27 Away">
+        </div>
+        <h3 class="product-name">REAL MADRID 26/27 AWAY - PRINTED</h3>
+        <div class="stars" style="--rating: 4.5"></div>
+        <p class="price">
+          <span class="sale">Rs. 349.00</span>
+          
+        </p>
+      </a>
+
+      <!-- Product 3 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+         
+          <img src="https://www.tensports.store/cdn/shop/files/3E6E569C-BA30-4974-B1A3-A15E5439C0AA.png?v=1784562969&width=533" alt="Real Madrid 26/27 Away Full Sleeve">
+        </div>
+        <h3 class="product-name">FC BARCELONA 2026/27 HOME KIT- PRINTED</h3>
+        <p class="price">
+          <span class="sale">Rs. 349.00</span>
+       
+        </p>
+      </a>
+
+      <!-- Product 4 (no discount) -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/WhatsAppImage2026-03-16at10.52.14AM.jpg?v=1773643284&width=533" alt="FCB 2026/27 Away Printed">
+        </div>
+        <h3 class="product-name">REAL MADRID 2020/21 THIRD KIT-PRINTED</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 5 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/4010226C-1125-458F-A980-ECC4AF9D419C.png?v=1784562969&width=533" alt="Real Madrid Adidas Jersey">
+        </div>
+        <h3 class="product-name">PSG 2026/27 HOME- PRINTED</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 6 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/IMG-0630.png?v=1773493064&width=533" alt="ARG SPECIAL KIT MESSI-EMBROIDERY">
+        </div>
+        <h3 class="product-name">ARGENTINA AWAY MESSI-19- PRINTED</h3>
+        <p class="price">
+           <span class="sale">Rs. 349.00</span>
+         
+        </p>
+      </a>
+
+      <!-- Product 7 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/uysitleddesign.png?v=1786472978&width=533" alt="fcb 26/27 away signature">
+        </div>
+        <h3 class="product-name">MAN UTD 2008 HOME - PRINTED</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 8 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/Umsantitled_design.png?v=1786472869&width=533" alt="juventus home 26/27 polo">
+        </div>
+        <h3 class="product-name">FC SANTOS BLACK NEYMAR JERSEY - PRINTED</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 9 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/chesleddesign.png?v=1786472420&width=533" alt="home round neck full sleeve">
+        </div>
+        <h3 class="product-name">CHELSEA 26/27 AWAY JERSEY - PRINTED</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 10 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/Untidatled_design.png?v=1786473249&width=533" alt="dortmund 2026/27 ">
+        </div>
+        <h3 class="product-name">INTER MIAMI 2026 THIRD KIT - PRINTED</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+      <!-- Product 11 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/Untisdtled_design.png?v=1786524647&width=533" alt="fcb 26/27 away signature">
+        </div>
+        <h3 class="product-name">JUVENTUS 2017 HOME HALF SLEEVE - PRINTED</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 12 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/B7BD6D48-3898-4787-94CB-33C063E09D4F.png?v=1772977019&width=533" alt="juventus home 26/27 polo">
+        </div>
+        <h3 class="product-name">JUVENTUS 2017 HOME HALF SLEEVE - PRINTED</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 13 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/WhatsAppImage2026-08-14at2.28.47PM_1.jpg?v=1786701517&width=533" alt="home round neck full sleeve">
+        </div>
+        <h3 class="product-name">Argentina 26 Home Jersey - Printed</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+      <!-- Product 14 -->
+      <a href="#" class="product-card">
+        <div class="product-img">
+          <img src="https://www.tensports.store/cdn/shop/files/WhatsAppImage2026-08-14at2.28.46PM_2.jpg?v=1786702814&width=533" alt="dortmund 2026/27 ">
+        </div>
+        <h3 class="product-name">Germany Polo Jersey-Printed</h3>
+        <p class="price">
+          <span class="regular">Rs. 349.00</span>
+        </p>
+      </a>
+
+    </div>
+  </section>
+
+ <section class="ticket-section">
+    <h2>CREATE A TICKET</h2>
+    <p>We will resolve as soon as possible</p>
+    <button class="ticket-btn">CREATE A TICKET</button>
+  </section>
+
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+      <span>PARTIAL PAYMENT</span><i class="dot"></i>
+      <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+      <span>PARTIAL PAYMENT</span><i class="dot"></i>
+      <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+      <span>PARTIAL PAYMENT</span><i class="dot"></i>
+      <!-- duplicate set for seamless loop -->
+      <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+      <span>PARTIAL PAYMENT</span><i class="dot"></i>
+      <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+      <span>PARTIAL PAYMENT</span><i class="dot"></i>
+      <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+      <span>PARTIAL PAYMENT</span><i class="dot"></i>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-info">
+      <p><b>Phone:</b></p>
+      <p><b>Address:</b> Ten sports ,Nr bustand taliparamba,670141,Kerala</p>
+      <p><b>Email:</b> <a href="mailto:tensportsmain@gmail.com">tensportsmain@gmail.com</a></p>
+      <a href="#" class="insta" aria-label="Instagram">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="#fff"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="footer-menu">
+      <h4>Footer menu</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping &amp; Returns</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  
+  <a href="#" class="to-top" aria-label="Back to top">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+      <polyline points="4,15 12,7 20,15"/>
+    </svg>
+  </a>
+  
+<script src="Tensport_store.js"></script>
+</body>
+</html>

@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC Milan Collection</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        color: #111;
+        background: #fff;
+      }
+
+      .container {
+        display: flex;
+        gap: 60px;
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 25px 20px;
+      }
+
+      /* ---------- SIDEBAR ---------- */
+      .sidebar {
+        width: 270px;
+        flex-shrink: 0;
+      }
+
+      .filter {
+        padding: 22px 0;
+        border-bottom: 1px solid #e5e5e5;
+      }
+      .filter:first-child {
+        padding-top: 0;
+      }
+      .filter:last-child {
+        border-bottom: none;
+      }
+
+      .filter-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+      }
+      .filter-head h3 {
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .chev {
+        font-size: 22px;
+        line-height: 1;
+        transition: transform 0.25s;
+      }
+      .filter.closed .chev {
+        transform: rotate(180deg);
+      }
+      .filter.closed .filter-body {
+        display: none;
+      }
+
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .check input {
+        width: 17px;
+        height: 17px;
+        accent-color: #111;
+      }
+      .check em {
+        margin-left: auto;
+        font-style: normal;
+        font-size: 12px;
+        color: #444;
+      }
+
+      /* price slider */
+      .range {
+        position: relative;
+        height: 22px;
+        margin: 22px 0 14px;
+      }
+      .range-track {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: #ddd;
+        transform: translateY(-50%);
+        border-radius: 2px;
+      }
+      .range-fill {
+        position: absolute;
+        top: 50%;
+        height: 4px;
+        background: #111;
+        transform: translateY(-50%);
+        border-radius: 2px;
+      }
+      .range input[type="range"] {
+        position: absolute;
+        width: 100%;
+        top: 0;
+        left: 0;
+        height: 22px;
+        margin: 0;
+        background: none;
+        pointer-events: none;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      .range input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        pointer-events: all;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fff;
+        border: 4px solid #111;
+        cursor: pointer;
+      }
+      .range input[type="range"]::-moz-range-thumb {
+        pointer-events: all;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #fff;
+        border: 4px solid #111;
+        cursor: pointer;
+      }
+      .price-text {
+        font-size: 15px;
+      }
+
+      /* sizes */
+      .sizes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 15px;
+        margin-top: 22px;
+      }
+      .sizes button {
+        min-width: 45px;
+        height: 35px;
+        padding: 0 12px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .sizes button:hover {
+        border-color: #111;
+      }
+      .sizes button.active {
+        background: #111;
+        color: #fff;
+        border-color: #111;
+      }
+
+      .clear-btn {
+        margin-top: 20px;
+        width: 100%;
+        padding: 10px;
+        background: #fff;
+        border: 1px solid #111;
+        border-radius: 4px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .clear-btn:hover {
+        background: #111;
+        color: #fff;
+      }
+
+      /* ---------- MAIN ---------- */
+      .main {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        font-size: 17px;
+      }
+      .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .toolbar-right select {
+        border: none;
+        background: none;
+        font-size: 17px;
+        cursor: pointer;
+        outline: none;
+      }
+      .views {
+        display: flex;
+        gap: 16px;
+        margin-left: 20px;
+      }
+      .views button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 2px;
+        opacity: 0.45;
+        transition: opacity 0.2s;
+      }
+      .views button.active,
+      .views button:hover {
+        opacity: 1;
+      }
+      .views svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+
+      /* ---------- GRID ---------- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid.cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .card {
+        text-align: center;
+      }
+      .img-wrap {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #e9e9e9;
+        aspect-ratio: 340 / 453;
+      }
+      .img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s;
+      }
+      .card:hover .img-wrap img {
+        transform: scale(1.05);
+      }
+
+      .badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        background: #c8203a;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 9px;
+        border-radius: 3px;
+      }
+      .sold {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 2;
+        background: #111;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 9px;
+        border-radius: 3px;
+      }
+
+      .card h4 {
+        margin-top: 16px;
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.25;
+        padding: 0 10px;
+      }
+      .stars {
+        margin-top: 8px;
+        font-size: 15px;
+        letter-spacing: 1px;
+        color: #ccc;
+      }
+      .stars .on {
+        color: #1c8a74;
+      }
+      .stars .half {
+        background: linear-gradient(90deg, #1c8a74 50%, #ccc 50%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .price {
+        margin-top: 6px;
+        font-size: 16px;
+      }
+      .price .new {
+        color: #f57c00;
+        font-weight: 600;
+      }
+      .price del {
+        margin-left: 4px;
+        font-size: 14px;
+        color: #555;
+      }
+
+      /* list view */
+      .grid.list {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .grid.list .card {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 24px;
+      }
+      .grid.list .img-wrap {
+        width: 200px;
+        flex-shrink: 0;
+      }
+      .grid.list .card h4 {
+        padding: 0;
+        margin-top: 0;
+        font-size: 18px;
+      }
+
+      .empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 60px 0;
+        color: #666;
+        font-size: 18px;
+      }
+
+      /* ---------- RESPONSIVE ---------- */
+      @media (max-width: 1000px) {
+        .container {
+          flex-direction: column;
+          gap: 30px;
+        }
+        .sidebar {
+          width: 100%;
+        }
+        .grid,
+        .grid.cols-3,
+        .grid.cols-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .grid,
+        .grid.cols-2,
+        .grid.cols-3,
+        .grid.cols-4 {
+          grid-template-columns: 1fr;
+        }
+        .toolbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .views {
+          display: none;
+        }
+        .grid.list .card {
+          flex-direction: column;
+          text-align: center;
+        }
+        .grid.list .img-wrap {
+          width: 100%;
+        }
+      }
+
+      .marquee {
+        overflow: hidden;
+        background: #fff;
+        padding: 100px 0 20px;
+      }
+
+      .marquee-track {
+        display: flex;
+        align-items: center;
+        width: max-content;
+        gap: 60px;
+        animation: scroll 25s linear infinite;
+      }
+
+      .marquee-track span {
+        font-size: 18px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .dot {
+        width: 11px;
+        height: 11px;
+        border: 1px solid #555;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---------- Footer ---------- */
+      .footer {
+        display: flex;
+        gap: 100px;
+        background: #002347;
+        color: #fff;
+        padding: 90px 30px 60px;
+      }
+
+      .footer-info {
+        max-width: 520px;
+      }
+
+      .footer-info p {
+        margin: 0 0 14px;
+        font-size: 18px;
+      }
+
+      .footer-info a {
+        color: #d5dce6;
+        text-decoration: none;
+      }
+
+      .insta {
+        display: inline-block;
+        margin-top: 10px;
+      }
+
+      .footer-menu h4 {
+        margin: 0 0 25px;
+        font-size: 22px;
+      }
+
+      .footer-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .footer-menu li {
+        margin-bottom: 14px;
+      }
+
+      .footer-menu a {
+        color: #d5dce6;
+        text-decoration: none;
+        font-size: 18px;
+      }
+
+      .footer-menu a:hover,
+      .footer-info a:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+
+      .to-top {
+        position: fixed;
+        right: 12px;
+        bottom: 100px;
+        width: 64px;
+        height: 64px;
+        background: #111;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ---------- For Mobile ---------- */
+      @media (max-width: 700px) {
+        .footer {
+          flex-direction: column;
+          gap: 40px;
+          padding: 50px 20px;
+        }
+        .marquee {
+          padding-top: 50px;
+        }
+        .to-top {
+          bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="filter">
+          <div class="filter-head">
+            <h3>Collections</h3>
+            <span class="chev">&#8964;</span>
+          </div>
+          <div class="filter-body">
+            <label class="check"
+              ><input type="checkbox" class="type-cb" value="Full Sleeve" />
+              <span>Full Sleeve</span> <em id="cnt-full"></em
+            ></label>
+            <label class="check"
+              ><input type="checkbox" class="type-cb" value="Half Sleeve" />
+              <span>Half Sleeve</span> <em id="cnt-half"></em
+            ></label>
+          </div>
+        </div>
+
+        <div class="filter">
+          <div class="filter-head">
+            <h3>Availability</h3>
+            <span class="chev">&#8964;</span>
+          </div>
+          <div class="filter-body">
+            <label class="check"
+              ><input type="checkbox" id="inStock" /> <span>In stock</span>
+              <em id="cnt-in"></em
+            ></label>
+            <label class="check"
+              ><input type="checkbox" id="outStock" /> <span>Out of stock</span>
+              <em id="cnt-out"></em
+            ></label>
+          </div>
+        </div>
+
+        <div class="filter">
+          <div class="filter-head">
+            <h3>Price</h3>
+            <span class="chev">&#8964;</span>
+          </div>
+          <div class="filter-body">
+            <div class="range">
+              <div class="range-track"></div>
+              <div class="range-fill" id="rangeFill"></div>
+              <input type="range" id="minPrice" min="0" max="899" value="0" />
+              <input type="range" id="maxPrice" min="0" max="899" value="899" />
+            </div>
+            <p class="price-text">
+              Price: <strong id="priceLabel">Rs. 0.00 - Rs. 899.00</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="filter">
+          <div class="filter-head">
+            <h3>Size</h3>
+            <span class="chev">&#8964;</span>
+          </div>
+          <div class="filter-body">
+            <div class="sizes" id="sizes"></div>
+            <button class="clear-btn" id="clearBtn">Clear all filters</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <div class="toolbar">
+          <p id="resultCount">There are 14 results in total</p>
+          <div class="toolbar-right">
+            <label for="sort">Sort by:</label>
+            <select id="sort">
+              <option value="best">Best Selling</option>
+              <option value="low">Price, low to high</option>
+              <option value="high">Price, high to low</option>
+              <option value="az">Name, A-Z</option>
+              <option value="disc">Biggest discount</option>
+            </select>
+            <div class="views" id="views">
+              <button data-view="cols-2" title="2 columns">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#111"
+                  stroke-width="1.8"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                </svg>
+              </button>
+              <button data-view="cols-3" title="3 columns" class="active">
+                <svg viewBox="0 0 24 24" fill="#111">
+                  <circle cx="5" cy="5" r="1.6" />
+                  <circle cx="12" cy="5" r="1.6" />
+                  <circle cx="19" cy="5" r="1.6" />
+                  <circle cx="5" cy="12" r="1.6" />
+                  <circle cx="12" cy="12" r="1.6" />
+                  <circle cx="19" cy="12" r="1.6" />
+                  <circle cx="5" cy="19" r="1.6" />
+                  <circle cx="12" cy="19" r="1.6" />
+                  <circle cx="19" cy="19" r="1.6" />
+                </svg>
+              </button>
+              <button data-view="cols-4" title="4 columns">
+                <svg viewBox="0 0 24 24" fill="#111">
+                  <circle cx="4" cy="4" r="1.3" />
+                  <circle cx="9" cy="4" r="1.3" />
+                  <circle cx="14" cy="4" r="1.3" />
+                  <circle cx="19" cy="4" r="1.3" />
+                  <circle cx="4" cy="9" r="1.3" />
+                  <circle cx="9" cy="9" r="1.3" />
+                  <circle cx="14" cy="9" r="1.3" />
+                  <circle cx="19" cy="9" r="1.3" />
+                  <circle cx="4" cy="14" r="1.3" />
+                  <circle cx="9" cy="14" r="1.3" />
+                  <circle cx="14" cy="14" r="1.3" />
+                  <circle cx="19" cy="14" r="1.3" />
+                  <circle cx="4" cy="19" r="1.3" />
+                  <circle cx="9" cy="19" r="1.3" />
+                  <circle cx="14" cy="19" r="1.3" />
+                  <circle cx="19" cy="19" r="1.3" />
+                </svg>
+              </button>
+              <button data-view="list" title="List view">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#111"
+                  stroke-width="1.8"
+                >
+                  <rect x="3" y="4" width="4" height="4" />
+                  <line x1="10" y1="6" x2="21" y2="6" />
+                  <rect x="3" y="11" width="4" height="4" />
+                  <line x1="10" y1="13" x2="21" y2="13" />
+                  <rect x="3" y="18" width="4" height="4" />
+                  <line x1="10" y1="20" x2="21" y2="20" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid cols-3" id="grid"></div>
+      </main>
+    </div>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+        <span>PARTIAL PAYMENT</span><i class="dot"></i>
+        <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+        <span>PARTIAL PAYMENT</span><i class="dot"></i>
+        <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+        <span>PARTIAL PAYMENT</span><i class="dot"></i>
+        <!-- duplicate set for seamless loop -->
+        <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+        <span>PARTIAL PAYMENT</span><i class="dot"></i>
+        <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+        <span>PARTIAL PAYMENT</span><i class="dot"></i>
+        <span>FREE DELIVERY FROM ₹249</span><i class="dot"></i>
+        <span>PARTIAL PAYMENT</span><i class="dot"></i>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-info">
+        <p><b>Phone:</b></p>
+        <p><b>Address:</b> Ten sports ,Nr bustand taliparamba,670141,Kerala</p>
+        <p>
+          <b>Email:</b>
+          <a href="mailto:tensportsmain@gmail.com">tensportsmain@gmail.com</a>
+        </p>
+        <a href="#" class="insta" aria-label="Instagram">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="#fff" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-menu">
+        <h4>Footer menu</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <a href="#" class="to-top" aria-label="Back to top">
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#fff"
+        stroke-width="1.5"
+      >
+        <polyline points="4,15 12,7 20,15" />
+      </svg>
+    </a>
+
+    <script>
+      /* ---------- DATA ---------- */
+      // Replace `img` with your own image paths, e.g. "images/milan-2006-away.webp"
+      const products = [
+        { name: "Ac Milan 2006 Away Full Sleeve - Embroidery",            price: 499, old: 699,  rating: 4.5, type: "Full Sleeve", stock: true,  sizes: ["S","M","L","XL"],        img: "https://www.tensports.store/cdn/shop/files/rn-image_picker_lib_temp_724aff84-003a-4c45-bf87-0730860c1cfe.png?v=1792227261&width=533", url: "Ac-milan-2006-away-full-sleeve-embroidery.html" },
+        { name: "AC MILAN 2006-HOME RED- POLO FULL SLEEVE EMBROIDERY",    price: 549, old: 999,  rating: 4,   type: "Full Sleeve", stock: true,  sizes: ["M","L","XL","XXL"],      img: "https://www.tensports.store/cdn/shop/files/rn-image_picker_lib_temp_7e620f79-aae9-4844-ba1f-939869d44fe0.png?v=1792227261&width=533", url: "Ac-milan-2006-home-red-polo-full-sleeve-embroidery.html" },
+        { name: "AC MILAN 2008 UEFA FINAL WHITE HALF SLEEVE -EMBROIDERY", price: 449, old: 649,  rating: 4.5, type: "Half Sleeve", stock: true,  sizes: ["S","M","L"],            img: "https://www.tensports.store/cdn/shop/files/IMG_3306.jpg?v=1750071831&width=533", url: "Ac-milan-2008-uefa-final-white-half-sleeve-embroidery.html" },
+        { name: "AC MILAN 2007 UCL FINAL HOME FULL SLEEVE",               price: 599, old: 839,  rating: 5,   type: "Full Sleeve", stock: true,  sizes: ["M","L","XL"],           img: "https://www.tensports.store/cdn/shop/files/WhatsAppImage2025-03-20at19.52.16_8e062772.jpg?v=1742486098&width=533", url: "Ac-milan-2007-ucl-final-home-full-sleeve.html" },
+        { name: "AC MILAN 2009 AWAY BLACK FULL SLEEVE - PUMA",            price: 529, old: 829,  rating: 4,   type: "Full Sleeve", stock: false, sizes: ["L","XL","XXL"],         img: "https://www.tensports.store/cdn/shop/files/IMG_5271.jpg?v=1749623013&width=533", url: "Ac-milan-2009-away-black-full-sleeve-puma.html" },
+        { name: "AC MILAN 2010 HOME RED COLLAR FULL SLEEVE",              price: 479, old: 685,  rating: 4.5, type: "Full Sleeve", stock: true,  sizes: ["S","M","L","XL"],       img: "https://www.tensports.store/cdn/shop/files/WhatsAppImage2026-07-11at2.38.22PM_50085417-2002-4765-b204-4bd087e159de.jpg?v=1783763501&width=533", url: "Ac-milan-2010-home-red-collar-full-sleeve.html" },
+        { name: "AC MILAN 2004 HOME HALF SLEEVE - EMBROIDERY",            price: 399, old: 599,  rating: 4,   type: "Half Sleeve", stock: true,  sizes: ["S","M"],                img: "https://www.tensports.store/cdn/shop/files/IMG_4724.jpg?v=1748771862&width=533", url: "Ac-milan-2004-home-half-sleeve-embroidery.html" },
+        { name: "AC MILAN 2005 UCL FINAL WHITE FULL SLEEVE",              price: 649, old: 899,  rating：
+        { name: "AC MILAN 2002 AWAY HALF SLEEVE RETRO",                   price: 389, old: 549,  rating: 3.5, type: "Half Sleeve", stock: false, sizes: ["S","M","L"],            img: "https://www.tensports.store/cdn/shop/files/7A547587-7B10-46A4-BE18-75D537BD71B3.jpg?v=1763284211&width=533" },
+        { name: "AC MILAN 2013 HOME FULL SLEEVE - EMBROIDERY",            price: 569, old: 799,  rating: 4.5, type: "Full Sleeve", stock: true,  sizes: ["M","L","XL","XXL","3XL"], img: "https://www.tensports.store/cdn/shop/files/CC4025AA-A260-4E9E-84AC-76BCE6F06EEA.png?v=1790526426&width=360" },
+        { name: "AC MILAN 2014 AWAY WHITE HALF SLEEVE",                   price: 419, old: 599,  rating: 4,   type: "Half Sleeve", stock: true,  sizes: ["S","M","L","XL","4XL"], img: "https://www.tensports.store/cdn/shop/files/IMG_5271.jpg?v=1749623013&width=533" }
+      ];
+
+      const ALL_SIZES = ["S","M","L","XL","XXL","3XL","4XL"];
+
+      /* ---------- STATE ---------- */
+      const state = {
+        sizes: new Set(),
+        types: new Set(),
+        inStock: false,
+        outStock: false,
+        min: 0,
+        max: 899,
+        sort: "best",
+        view: "cols-3"
+      };
+
+      /* ---------- ELEMENTS ---------- */
+      const $ = (id) => document.getElementById(id);
+      const grid = $("grid");
+      const minEl = $("minPrice"), maxEl = $("maxPrice");
+
+      /* ---------- HELPERS ---------- */
+      const fmt = (n) => "Rs. " + n.toFixed(2);
+
+      function placeholder(name) {
+        const short = name.split(" ").slice(0, 3).join(" ");
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="453">
+          <rect width="100%" height="100%" fill="#e9e9e9"/>
+          <rect x="95" y="70" width="150" height="260" rx="14" fill="#c8203a"/>
+          <rect x="125" y="70" width="90" height="30" rx="14" fill="#111"/>
+          <text x="170" y="210" font-family="Arial" font-size="30" font-weight="bold" fill="#fff" text-anchor="middle">bwin</text>
+          <text x="170" y="390" font-family="Arial" font-size="15" fill="#555" text-anchor="middle">${short}</text>
+        </svg>`;
+        return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+      }
+
+      function starsHTML(r) {
+        let html = "";
+        for (let i = 1; i <= 5; i++) {
+          if (r >= i) html += '<span class="on">★</span>';
+          else if (r >= i - 0.5) html += '<span class="half">★</span>';
+          else html += "<span>★</span>";
+        }
+        return html;
+      }
+
+      /* ---------- BUILD STATIC UI ---------- */
+      function buildSizes() {
+        $("sizes").innerHTML = ALL_SIZES
+          .map((s) => `<button data-size="${s}">${s}</button>`).join("");
+      }
+
+      function updateCounts() {
+        $("cnt-in").textContent   = "(" + products.filter(p => p.stock).length + ")";
+        $("cnt-out").textContent  = "(" + products.filter(p => !p.stock).length + ")";
+        $("cnt-full").textContent = "(" + products.filter(p => p.type === "Full Sleeve").length + ")";
+        $("cnt-half").textContent = "(" + products.filter(p => p.type === "Half Sleeve").length + ")";
+      }
+
+      /* ---------- FILTER + SORT + RENDER ---------- */
+      function getVisible() {
+        let list = products.filter((p) => {
+          if (p.price < state.min || p.price > state.max) return false;
+          if (state.sizes.size && !p.sizes.some((s) => state.sizes.has(s))) return false;
+          if (state.types.size && !state.types.has(p.type)) return false;
+          if (state.inStock !== state.outStock) {      // exactly one checked
+            if (state.inStock && !p.stock) return false;
+            if (state.outStock && p.stock) return false;
+          }
+          return true;
+        });
+
+        const disc = (p) => (p.old - p.price) / p.old;
+        switch (state.sort) {
+          case "low":  list.sort((a, b) => a.price - b.price); break;
+          case "high": list.sort((a, b) => b.price - a.price); break;
+          case "az":   list.sort((a, b) => a.name.localeCompare(b.name)); break;
+          case "disc": list.sort((a, b) => disc(b) - disc(a)); break;
+          default: break; // best selling = original order
+        }
+        return list;
+      }
+
+      function render() {
+        const list = getVisible();
+
+        $("resultCount").textContent =
+          `There ${list.length === 1 ? "is" : "are"} ${list.length} result${list.length === 1 ? "" : "s"} in total`;
+
+        grid.className = "grid " + state.view;
+
+        if (!list.length) {
+          grid.innerHTML = '<p class="empty">No products match your filters.</p>';
+          return;
+        }
+
+        grid.innerHTML = list.map((p) => {
+          const off = Math.round(((p.old - p.price) / p.old) * 100);
+          return `
+            <article class="card">
+              <div class="img-wrap">
+                <span class="badge">-${off}%</span>
+                ${p.stock ? "" : '<span class="sold">Sold out</span>'}
+                <img src="${p.img || placeholder(p.name)}" alt="${p.name}" loading="lazy">
+              </div>
+              <div class="info">
+                <h4>${p.name}</h4>
+                <div class="stars">${starsHTML(p.rating)}</div>
+                <p class="price"><span class="new">${fmt(p.price)}</span> <del>${fmt(p.old)}</del></p>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      /* ---------- PRICE SLIDER ---------- */
+      function updatePrice(changed) {
+        let lo = +minEl.value, hi = +maxEl.value;
+        if (lo > hi) {
+          if (changed === "min") { lo = hi; minEl.value = lo; }
+          else { hi = lo; maxEl.value = hi; }
+        }
+        state.min = lo;
+        state.max = hi;
+        $("priceLabel").textContent = `${fmt(lo)} - ${fmt(hi)}`;
+
+        const total = +minEl.max;
+        $("rangeFill").style.left  = (lo / total) * 100 + "%";
+        $("rangeFill").style.right = (100 - (hi / total) * 100) + "%";
+        render();
+      }
+
+      /* ---------- EVENTS ---------- */
+      // collapsible filter sections
+      document.querySelectorAll(".filter-head").forEach((h) =>
+        h.addEventListener("click", () => h.parentElement.classList.toggle("closed"))
+      );
+
+      // size buttons
+      $("sizes").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const s = btn.dataset.size;
+        state.sizes.has(s) ? state.sizes.delete(s) : state.sizes.add(s);
+        btn.classList.toggle("active");
+        render();
+      });
+
+      // collection (type) checkboxes
+      document.querySelectorAll(".type-cb").forEach((cb) =>
+        cb.addEventListener("change", () => {
+          cb.checked ? state.types.add(cb.value) : state.types.delete(cb.value);
+          render();
+        })
+      );
+
+      // availability
+      $("inStock").addEventListener("change", (e) => { state.inStock = e.target.checked; render(); });
+      $("outStock").addEventListener("change", (e) => { state.outStock = e.target.checked; render(); });
+
+      // price
+      minEl.addEventListener("input", () => updatePrice("min"));
+      maxEl.addEventListener("input", () => updatePrice("max"));
+
+      // sort
+      $("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+
+      // view switcher
+      $("views").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        document.querySelectorAll("#views button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        render();
+      });
+
+      // clear all
+      $("clearBtn").addEventListener("click", () => {
+        state.sizes.clear();
+        state.types.clear();
+        state.inStock = state.outStock = false;
+        document.querySelectorAll(".sizes button").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".sidebar input[type=checkbox]").forEach((c) => (c.checked = false));
+        minEl.value = 0;
+        maxEl.value = 899;
+        updatePrice();
+      });
+
+      /* ---------- INIT ---------- */
+      buildSizes();
+      updateCounts();
+      updatePrice();
+    </script>
+  </body>
+</html>
